@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2952048967865e046b41976f262cad61
+guid: a82b77429bd5e864dbd13e0e7ac767d0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 9153253611090370756
-    second: amo-3_0
+      213: -6294942644528546205
+    second: Amo-3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,23 +113,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: amo-3_0
+      name: Amo-3_0
       rect:
         serializedVersion: 2
-        x: 17
-        y: 65
-        width: 240
-        height: 532
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 9
+        y: 8
+        width: 96
+        height: 420
+      alignment: 9
+      pivot: {x: 0.50684845, y: 0.25166214}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4c06a1cc9a3e60f70800000000000000
-      internalID: 9153253611090370756
+      spriteID: 36efa6f440fd3a8a0800000000000000
+      internalID: -6294942644528546205
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 83c2d7bba0a24634c8a1459df6bfe104
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      amo-3_0: 9153253611090370756
+      Amo-3_0: -6294942644528546205
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
