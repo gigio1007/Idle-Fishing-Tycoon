@@ -1,33 +1,28 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class LimiteCamera : MonoBehaviour
+public class MovimentoAmo : MonoBehaviour
 {
     public float speed = 5f;
-    private Rigidbody2D rb;
 
-    void Awake()
-    {
-        rb = GetComponent<Rigidbody2D>();
-    }
+    public float minX = -10f;
+    public float maxX = 10f;
+    public float minY = -5f;
+    public float maxY = 5f;
 
     void Update()
     {
-        Vector2 move = Vector2.zero;
+        float x = Input.GetAxis("Horizontal");
+        float y = Input.GetAxis("Vertical");
 
-        if (Keyboard.current.wKey.isPressed)
-            move.y += 1;
+        Vector3 movimento = new Vector3(x, y, 0f);
 
-        if (Keyboard.current.sKey.isPressed)
-            move.y -= 1;
+        transform.position += movimento * Time.deltaTime * speed;
 
-        if (Keyboard.current.aKey.isPressed)
-            move.x -= 1;
+        float clampedX = Mathf.Clamp(transform.position.x, minX, maxX);
+        float clampedY = Mathf.Clamp(transform.position.y, minY, maxY);
 
-        if (Keyboard.current.dKey.isPressed)
-            move.x += 1;
-
-        rb.linearVelocity = move.normalized * speed;
+        transform.position = new Vector3(clampedX, clampedY, 0f);
     }
 }
 
