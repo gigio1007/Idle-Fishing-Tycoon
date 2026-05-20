@@ -47,6 +47,9 @@ TagManager:
   - name: Amo
     uniqueID: 3135333067
     locked: 0
+  - name: Pesci
+    uniqueID: 3858519783
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
