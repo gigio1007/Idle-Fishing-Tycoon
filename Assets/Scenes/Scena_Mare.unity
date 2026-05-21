@@ -298,10 +298,10 @@ GameObject:
   - component: {fileID: 385275677}
   - component: {fileID: 385275679}
   - component: {fileID: 385275682}
-  - component: {fileID: 385275681}
   - component: {fileID: 385275680}
+  - component: {fileID: 385275683}
   m_Layer: 0
-  m_Name: Amo-3_0
+  m_Name: Amo_Finale
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -426,8 +426,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!60 &385275681
-PolygonCollider2D:
+--- !u!114 &385275682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 385275675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bbe68a8692b894bb08626b6e80ba8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatturaAmo
+  FishHolder: {fileID: 1701230978}
+--- !u!61 &385275683
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -460,7 +473,7 @@ PolygonCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.025059164, y: 1.4118242}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4738967, y: -0.17137201}
@@ -470,100 +483,8 @@ PolygonCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0.5050592, y: 1.2097626}
-      - {x: 0.48505914, y: 1.3097626}
-      - {x: 0.44505915, y: 1.4197625}
-      - {x: 0.37505916, y: 1.4997625}
-      - {x: 0.32505915, y: 1.5297625}
-      - {x: 0.26505917, y: 1.3697625}
-      - {x: 0.18505916, y: 1.2497625}
-      - {x: 0.17505915, y: 1.2097626}
-      - {x: 0.19505917, y: 1.1897626}
-      - {x: 0.29505914, y: 1.1397625}
-      - {x: 0.22505917, y: 1.0297625}
-      - {x: 0.10505916, y: 1.0097625}
-      - {x: 0.025059165, y: 1.0797626}
-      - {x: -0.004940834, y: 1.1897626}
-      - {x: 0.015059166, y: 1.3197626}
-      - {x: 0.12505916, y: 1.6297625}
-      - {x: 0.16505916, y: 1.6697625}
-      - {x: 0.24505916, y: 1.7797625}
-      - {x: 0.26505917, y: 1.8397626}
-      - {x: 0.27505916, y: 1.9197625}
-      - {x: 0.22505917, y: 2.0397625}
-      - {x: 0.26505917, y: 2.1297624}
-      - {x: 0.26505917, y: 2.1997626}
-      - {x: 0.19505917, y: 2.4697626}
-      - {x: 0.19505917, y: 2.5497625}
-      - {x: 0.13505916, y: 2.7697625}
-      - {x: 0.13505916, y: 2.9597626}
-      - {x: 0.12505916, y: 3.4197626}
-      - {x: 0.13505916, y: 3.5397625}
-      - {x: 0.13505916, y: 3.9897625}
-      - {x: 0.14505917, y: 4.0897627}
-      - {x: 0.12505916, y: 4.3897624}
-      - {x: 0.13505916, y: 4.6297626}
-      - {x: 0.12505916, y: 4.8997626}
-      - {x: 0.085059166, y: 4.9197626}
-      - {x: -0.044940833, y: 4.9197626}
-      - {x: -0.06494083, y: 4.9097624}
-      - {x: -0.084940836, y: 4.7697625}
-      - {x: -0.07494083, y: 4.5297623}
-      - {x: -0.07494083, y: 2.7597625}
-      - {x: -0.094940834, y: 2.7597625}
-      - {x: -0.094940834, y: 2.6497626}
-      - {x: -0.07494083, y: 2.5697625}
-      - {x: -0.13494083, y: 2.5097625}
-      - {x: -0.17494082, y: 2.3097625}
-      - {x: -0.20494083, y: 2.2197626}
-      - {x: -0.21494083, y: 2.1197624}
-      - {x: -0.16494083, y: 2.0097625}
-      - {x: -0.18494083, y: 1.9797626}
-      - {x: -0.21494083, y: 1.9297625}
-      - {x: -0.23494083, y: 1.8697625}
-      - {x: -0.22494084, y: 1.7897625}
-      - {x: -0.15494083, y: 1.6997626}
-      - {x: -0.21494083, y: 1.5297625}
-      - {x: -0.26494083, y: 1.4397626}
-      - {x: -0.34494084, y: 1.4097625}
-      - {x: -0.3749408, y: 1.3997625}
-      - {x: -0.45494083, y: 1.2997625}
-      - {x: -0.45494083, y: 1.1697625}
-      - {x: -0.31494084, y: 1.0597626}
-      - {x: -0.28494084, y: 0.96976256}
-      - {x: -0.21494083, y: 0.84976256}
-      - {x: -0.094940834, y: 0.74976254}
-      - {x: 0.07505916, y: 0.71976256}
-      - {x: 0.17505915, y: 0.71976256}
-      - {x: 0.34505916, y: 0.78976256}
-      - {x: 0.44505915, y: 0.87976253}
-      - {x: 0.5050592, y: 1.0497626}
-    - - {x: -0.024940833, y: 2.1297624}
-      - {x: -0.034940835, y: 2.1397626}
-      - {x: -0.034940835, y: 2.2097626}
-      - {x: -0.014940834, y: 2.1897626}
-      - {x: 0.045059163, y: 2.1897626}
-      - {x: 0.085059166, y: 2.2297626}
-      - {x: 0.10505916, y: 2.1997626}
-      - {x: 0.10505916, y: 2.1197624}
-      - {x: 0.055059165, y: 2.1197624}
-      - {x: 0.045059163, y: 2.1297624}
-  m_UseDelaunayMesh: 1
---- !u!114 &385275682
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 385275675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8bbe68a8692b894bb08626b6e80ba8a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CatturaAmo
-  FishHolder: {fileID: 0}
+  m_Size: {x: 0.96000004, y: 1.4017501}
+  m_EdgeRadius: 0
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -662,7 +583,7 @@ GameObject:
   - component: {fileID: 1061556065}
   - component: {fileID: 1061556066}
   m_Layer: 0
-  m_Name: nemo_0
+  m_Name: Pesce_Pagliaccio
   m_TagString: Fish
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -838,7 +759,7 @@ GameObject:
   - component: {fileID: 1220393230}
   - component: {fileID: 1220393231}
   m_Layer: 0
-  m_Name: pescePalla_0
+  m_Name: Pesce_Palla
   m_TagString: Fish
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1014,7 +935,7 @@ GameObject:
   - component: {fileID: 1267741806}
   - component: {fileID: 1267741807}
   m_Layer: 0
-  m_Name: pesceZebby_0 (1)
+  m_Name: Pesce_Spinoso
   m_TagString: Fish
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1332,97 +1253,6 @@ MonoBehaviour:
   maxX: -3.5
   minY: -97
   maxY: 75
---- !u!1 &1415107902
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1415107904}
-  - component: {fileID: 1415107903}
-  m_Layer: 0
-  m_Name: Background4
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!212 &1415107903
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1415107902}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: b458264e3544a5c48a2af652879e1fcc, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 20.48, y: 12.97}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
-  m_SpriteSortPoint: 0
---- !u!4 &1415107904
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1415107902}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 27.2, y: -29.8, z: 0}
-  m_LocalScale: {x: 3.8020635, y: 6.093888, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1453216418
 GameObject:
   m_ObjectHideFlags: 0
@@ -1434,7 +1264,7 @@ GameObject:
   - component: {fileID: 1453216420}
   - component: {fileID: 1453216419}
   m_Layer: 0
-  m_Name: cannaPesci-3_0
+  m_Name: Canna_Pesca_Finale
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1604,7 +1434,7 @@ GameObject:
   - component: {fileID: 1502532148}
   - component: {fileID: 1502532147}
   m_Layer: 0
-  m_Name: Screenshot_2026-05-19_alle_09.47.46-removebg-preview_0
+  m_Name: Peschereccio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1698,7 +1528,7 @@ GameObject:
   - component: {fileID: 1514495026}
   - component: {fileID: 1514495027}
   m_Layer: 0
-  m_Name: medusa_0
+  m_Name: Medusa
   m_TagString: Fish
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1885,11 +1715,102 @@ Transform:
   m_GameObject: {fileID: 1701230977}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.12, y: 0.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 385275678}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1792187205
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1792187207}
+  - component: {fileID: 1792187206}
+  m_Layer: 0
+  m_Name: Sopra_Mare_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &1792187206
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1792187205}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 6450501290815211040, guid: e3cb96f42cea7b143889aa95f1a15452, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 15.36, y: 10.24}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!4 &1792187207
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1792187205}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 64.2, y: 66, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1944077008
 GameObject:
@@ -1902,7 +1823,7 @@ GameObject:
   - component: {fileID: 1944077010}
   - component: {fileID: 1944077009}
   m_Layer: 0
-  m_Name: fondaleMare_0
+  m_Name: Fondale_Mare
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1987,7 +1908,6 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 619394802}
-  - {fileID: 1415107904}
   - {fileID: 1453216420}
   - {fileID: 1514495023}
   - {fileID: 1061556062}
@@ -1999,3 +1919,4 @@ SceneRoots:
   - {fileID: 1455156400}
   - {fileID: 5287838}
   - {fileID: 1944077010}
+  - {fileID: 1792187207}

@@ -1,0 +1,30 @@
+using UnityEngine;
+
+public class AmoCatchLago : MonoBehaviour
+{
+    public Transform FishHolder;
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        Debug.Log("collisione con " + collision.name);
+        Debug.Log("tag = " + collision.tag);
+
+        if (collision.CompareTag("Fish"))
+        {
+            Debug.Log("PESCE TROVATO");
+
+            MovimentoPesciLago fm = collision.GetComponent<MovimentoPesciLago>();
+
+            if (fm != null && !fm.Catturato)
+            {
+                Debug.Log("CATTURATO");
+
+                fm.Catturato = true;
+
+                collision.transform.SetParent(transform);
+                collision.transform.localPosition = new Vector3(0.12f, 0.5f, 0);
+                collision.transform.rotation = Quaternion.Euler(0, 0, 90);
+            }
+        }
+    }
+}
