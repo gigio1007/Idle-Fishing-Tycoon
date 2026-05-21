@@ -11,5 +11,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Menu.unity
     guid: 5a7f8bd68653a6842a5918f0c2a5e4bc
+  - enabled: 1
+    path: Assets/Scenes/Scena_Fiume.unity
+    guid: a37fdbd3226acba44ac14679c8e2a251
+  - enabled: 1
+    path: Assets/Scenes/Scena_Lago.unity
+    guid: 311d1590e62bbe4459435ea90e88f6b6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
