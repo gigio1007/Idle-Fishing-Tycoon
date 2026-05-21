@@ -1,20 +1,21 @@
 using UnityEngine;
 
-public class CatturaAmo : MonoBehaviour
+public class AmoCatch : MonoBehaviour
 {
+    public Transform FishHolder;
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.CompareTag("Fish"))
+        if (collision.CompareTag("Fish"))
         {
-            collision.transform.SetParent(transform);
-
-            Rigidbody2D rb = collision.GetComponent<Rigidbody2D>();
-            if(rb != null)
+            // FERMA movimento del pesce
+            MovimentoPesci fm = collision.GetComponent<MovimentoPesci>();
+            if (fm != null && !fm.Catturato)
             {
-                rb.linearVelocity = Vector2.zero;
-                rb.bodyType = RigidbodyType2D.Kinematic;
+                fm.Catturato = true;
+                collision.transform.SetParent(transform);
+                collision.transform.localPosition = new Vector3(0, -0.5f, 0);
             }
-            collision.transform.localPosition = new Vector3(0,-0.5f, 0);    
+
         }
     }
 }

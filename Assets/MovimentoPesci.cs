@@ -12,6 +12,7 @@ public class MovimentoPesci : MonoBehaviour
 
     Vector2 direction;
     SpriteRenderer sr;
+    public bool Catturato = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,6 +26,9 @@ public class MovimentoPesci : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Catturato)
+            return;
+        
         transform.position += (Vector3)direction * speed * Time.deltaTime;
 
         if (direction.x < 0)
@@ -51,6 +55,8 @@ public class MovimentoPesci : MonoBehaviour
 
     void ChangeDirection()
     {
+        if(Catturato)
+            return;
         direction = Random.insideUnitCircle.normalized;
     }
 }
