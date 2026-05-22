@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Menu.unity
     guid: 5a7f8bd68653a6842a5918f0c2a5e4bc
   - enabled: 1
+    path: Assets/Scenes/Potenziamenti.unity
+    guid: bea919a360d478b46b8921ef70cc3aa8
+  - enabled: 1
     path: Assets/Scenes/Scena_Fiume.unity
     guid: a37fdbd3226acba44ac14679c8e2a251
   - enabled: 1

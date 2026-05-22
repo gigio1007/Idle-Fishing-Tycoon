@@ -1,15 +1,41 @@
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class AmoCatchFiume : MonoBehaviour
 {
     public Transform FishHolder;
     [SerializeField] private GameObject panelFine;
-    [SerializeField] private AmmazzaPesci ammazzaPesci; 
 
-    private void Start()
+    [SerializeField] private float sessionTime;
+    private float currentSessionTime;
+    [SerializeField] private TMP_Text timerDisplay;
+    //[SerializeField] private MovimentoAmo amo;
+    
+    void Start()
+    {
+        StartSession();
+    }
+
+    public void StartSession()
     {
         panelFine.SetActive(false);
+        currentSessionTime = sessionTime;
+        timerDisplay.text = Mathf.Round(currentSessionTime).ToString();
+        Cursor.visible = false;
     }
+
+    void Update()
+    {
+        if(currentSessionTime <= 0)
+        {
+            SessionEnd();
+            return;
+        }
+        currentSessionTime -= Time.deltaTime;
+        timerDisplay.text = Mathf.Round(currentSessionTime).ToString();
+    }
+
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -38,9 +64,7 @@ public class AmoCatchFiume : MonoBehaviour
     public void SessionEnd()
     {
         panelFine.SetActive(true);
-        if (ammazzaPesci != null)
-            ammazzaPesci.Ammazza();
-        else
-            Debug.LogWarning("Riferimento a AmmazzaPesci non assegnato in inspector.");
+        gameObject.SetActive(false);
+        Cursor.visible = true;
     }
 }
