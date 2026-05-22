@@ -3,6 +3,13 @@ using UnityEngine;
 public class AmoCatchFiume : MonoBehaviour
 {
     public Transform FishHolder;
+    [SerializeField] private GameObject panelFine;
+    [SerializeField] private AmmazzaPesci ammazzaPesci; 
+
+    private void Start()
+    {
+        panelFine.SetActive(false);
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -26,5 +33,14 @@ public class AmoCatchFiume : MonoBehaviour
                 collision.transform.rotation = Quaternion.Euler(0, 0, 90);
             }
         }
+    }
+
+    public void SessionEnd()
+    {
+        panelFine.SetActive(true);
+        if (ammazzaPesci != null)
+            ammazzaPesci.Ammazza();
+        else
+            Debug.LogWarning("Riferimento a AmmazzaPesci non assegnato in inspector.");
     }
 }
