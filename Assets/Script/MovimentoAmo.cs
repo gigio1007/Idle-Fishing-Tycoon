@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
 public class MovimentoAmo : MonoBehaviour
 {
     public float speed = 5f;

@@ -5,20 +5,21 @@ using UnityEngine.EventSystems;
 
 public class UpgradeButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
+    [Header("Save")]
+    public string saveID;
+
     [Header("Upgrade")]
     public int cost = 100;
-
     public int currentLevel = 0;
     public int maxLevel = 3;
 
     [Header("UI")]
-    public TextMeshProUGUI levelText;
     public Button button;
     public Image upgradeImage;
 
     [Header("Colori")]
     public Color lockedColor = Color.gray;
-    public Color availableColor = Color.yellow;
+    public Color availableColor = Color.purple;
     public Color maxedColor = new Color(0.8f, 0.4f, 0f);
 
     [Header("Unlock")]
@@ -28,18 +29,18 @@ public class UpgradeButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     public string title;
     [TextArea]
     public string description;
-
-    bool unlocked = false;
+    [Header("Start")]
+    public bool unlocked = false;
 
     void Start()
     {
-        UpdateUI();
-
-        if (!unlocked)
+        currentLevel = PlayerPrefs.GetInt(saveID, 0);
+        if (currentLevel == 0)
         {
-            button.interactable = false;
-            upgradeImage.color = lockedColor;
+            unlocked = true;
         }
+        button.interactable = unlocked;
+        UpdateColor();
     }
 
     void Update()
@@ -62,11 +63,13 @@ public class UpgradeButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
         if (currentLevel >= maxLevel) return;
 
-        MoneyManager.instance.money -= cost;
+        MoneyManager.instance.RemoveMoney(cost);
 
         currentLevel++;
+        Debug.Log("upgraded");
 
-        UpdateUI();
+        PlayerPrefs.SetInt(saveID, currentLevel);
+        PlayerPrefs.Save();
 
         if (currentLevel == 1)
         {
@@ -82,11 +85,6 @@ public class UpgradeButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         }
 
         UpdateColor();
-    }
-
-    void UpdateUI()
-    {
-        levelText.text = currentLevel + "/" + maxLevel;
     }
 
     void UpdateColor()
@@ -111,6 +109,8 @@ public class UpgradeButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        TooltipUI.instance.panel.transform.position =
+              transform.position + new Vector3(0, 75f, 0);
         TooltipUI.instance.Show(
             title,
             description,

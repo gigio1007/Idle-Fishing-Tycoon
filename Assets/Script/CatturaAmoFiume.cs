@@ -4,14 +4,14 @@ using UnityEngine;
 
 public class AmoCatchFiume : MonoBehaviour
 {
-    public Transform FishHolder;
+    [Header("UI")]
     [SerializeField] private GameObject panelFine;
-
-    [SerializeField] private float sessionTime;
-    private float currentSessionTime;
     [SerializeField] private TMP_Text timerDisplay;
-    //[SerializeField] private MovimentoAmo amo;
-    
+
+    [Header("Timer")]
+    [SerializeField] private float sessionTime = 10f;
+    private float currentSessionTime;
+
     void Start()
     {
         StartSession();
@@ -20,51 +20,52 @@ public class AmoCatchFiume : MonoBehaviour
     public void StartSession()
     {
         panelFine.SetActive(false);
+
         currentSessionTime = sessionTime;
-        timerDisplay.text = Mathf.Round(currentSessionTime).ToString();
+
+        UpdateTimerUI();
+
         Cursor.visible = false;
+
+        // pulisce pesci vecchi
+        if (FishingSession.instance != null)
+            FishingSession.instance.Clear();
     }
 
     void Update()
     {
-        if(currentSessionTime <= 0)
+        if (currentSessionTime <= 0)
+            return;
+
+        currentSessionTime -= Time.deltaTime;
+
+        UpdateTimerUI();
+
+        if (currentSessionTime <= 0)
         {
             SessionEnd();
-            return;
         }
-        currentSessionTime -= Time.deltaTime;
-        timerDisplay.text = Mathf.Round(currentSessionTime).ToString();
     }
 
-
-    private void OnTriggerEnter2D(Collider2D collision)
+    void UpdateTimerUI()
     {
-        Debug.Log("collisione con " + collision.name);
-        Debug.Log("tag = " + collision.tag);
-
-        if (collision.CompareTag("Fish"))
-        {
-            Debug.Log("PESCE TROVATO");
-
-            MovimentoPesciFiume fm = collision.GetComponent<MovimentoPesciFiume>();
-
-            if (fm != null && !fm.Catturato)
-            {
-                Debug.Log("CATTURATO");
-
-                fm.Catturato = true;
-
-                collision.transform.SetParent(transform);
-                collision.transform.localPosition = new Vector3(0.12f, 0.5f, 0);
-                collision.transform.rotation = Quaternion.Euler(0, 0, 90);
-            }
-        }
+        timerDisplay.text = Mathf.Ceil(currentSessionTime).ToString();
     }
 
     public void SessionEnd()
     {
         panelFine.SetActive(true);
-        gameObject.SetActive(false);
+
         Cursor.visible = true;
+
+        gameObject.SetActive(false);
+
+        // mostra risultati
+        FishingResultsUI results = FindFirstObjectByType<FishingResultsUI>();
+
+        if (results != null)
+        {
+            results.ShowResults();
+        }
     }
 }

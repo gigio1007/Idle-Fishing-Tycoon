@@ -21,8 +21,7 @@ public class TooltipUI : MonoBehaviour
 
     void Update()
     {
-        // segue il mouse (effetto tooltip classico)
-        panel.transform.position = Input.mousePosition + new Vector3(15f, -15f, 0f);
+       
     }
 
     public void Show(string title, string desc, int cost, int level, int maxLevel)
