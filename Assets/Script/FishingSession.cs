@@ -36,6 +36,8 @@ public class FishingSession : MonoBehaviour
             icon = icon,
             type = type
         });
+        Debug.Log("Aggiunto pesce: " + name);
+        Debug.Log("Totale pesci: " + caughtFish.Count);
     }
 
     public void Clear()

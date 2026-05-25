@@ -12,6 +12,8 @@ public class AmoCatchFiume : MonoBehaviour
     [SerializeField] private float sessionTime = 10f;
     private float currentSessionTime;
 
+    [SerializeField] private FishingResultsUI resultsUI;
+
     void Start()
     {
         StartSession();
@@ -58,14 +60,20 @@ public class AmoCatchFiume : MonoBehaviour
 
         Cursor.visible = true;
 
+        if (resultsUI != null)
+        {
+            Debug.Log("Mostra risultati");
+            resultsUI.ShowResults();
+        }
+        else
+        {
+            Debug.Log("resultsUI non assegnato!");
+        }
+
         gameObject.SetActive(false);
 
-        // mostra risultati
-        FishingResultsUI results = FindFirstObjectByType<FishingResultsUI>();
 
-        if (results != null)
-        {
-            results.ShowResults();
-        }
+
+
     }
 }

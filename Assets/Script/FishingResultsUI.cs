@@ -41,6 +41,7 @@ public class FishingResultsUI : MonoBehaviour
     public void ShowResults()
     {
         panelFine.SetActive(true);
+        Debug.Log("risultati: ");
 
         int total = 0;
 
