@@ -10,53 +10,100 @@ public class AmoCatchFiume : MonoBehaviour
 
     [Header("Timer")]
     [SerializeField] private float sessionTime = 10f;
-    private float currentSessionTime;
 
+
+    [Header("Results")]
     [SerializeField] private FishingResultsUI resultsUI;
 
+    private float currentSessionTime;
+    private bool sessionEnded = false;
     void Start()
     {
         StartSession();
     }
 
+    //public void StartSession()
+    //{
+    //    if (panelFine != null)
+    //        panelFine.SetActive(false);
+
+    //    currentSessionTime = sessionTime;
+
+    //    UpdateTimerUI();
+
+    //    Cursor.visible = false;
+
+    //    if (FishingSession.instance != null)
+    //        FishingSession.instance.Clear();
+    //}
     public void StartSession()
     {
-        panelFine.SetActive(false);
+        Debug.Log("StartSession chiamato");
 
+        sessionEnded = false;
         currentSessionTime = sessionTime;
+
+        if (panelFine != null)
+            panelFine.SetActive(false);
 
         UpdateTimerUI();
 
         Cursor.visible = false;
 
-        // pulisce pesci vecchi
         if (FishingSession.instance != null)
             FishingSession.instance.Clear();
     }
 
-    void Update()
+
+    private void Update()
     {
-        if (currentSessionTime <= 0)
+        if (sessionEnded)
             return;
 
         currentSessionTime -= Time.deltaTime;
 
-        UpdateTimerUI();
-
-        if (currentSessionTime <= 0)
+        if (currentSessionTime <= 0f)
         {
+            currentSessionTime = 0f;
+            UpdateTimerUI();
             SessionEnd();
+            return;
         }
+
+        UpdateTimerUI();
     }
+
+    //void Update()
+    //{
+    //    if (sessionEnded)
+    //        return;
+
+    //    currentSessionTime -= Time.deltaTime;
+
+    //    if (currentSessionTime <= 0f)
+    //    {
+    //        currentSessionTime = 0f;
+    //        UpdateTimerUI();
+    //        SessionEnd();
+    //        return;
+    //    }
+
+    //    UpdateTimerUI();
+    //}
 
     void UpdateTimerUI()
     {
-        timerDisplay.text = Mathf.Ceil(currentSessionTime).ToString();
+        if (timerDisplay != null)
+            timerDisplay.text = Mathf.CeilToInt(currentSessionTime).ToString();
     }
 
     public void SessionEnd()
     {
-        panelFine.SetActive(true);
+        if (sessionEnded)
+            return;
+
+        //panelFine.SetActive(true);
+        sessionEnded = true;
 
         Cursor.visible = true;
 
@@ -70,10 +117,7 @@ public class AmoCatchFiume : MonoBehaviour
             Debug.Log("resultsUI non assegnato!");
         }
 
-        gameObject.SetActive(false);
-
-
-
-
+        //gameObject.SetActive(false);
+        //enabled = false;
     }
 }
