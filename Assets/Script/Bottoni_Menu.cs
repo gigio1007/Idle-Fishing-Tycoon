@@ -4,7 +4,7 @@ public class Bottoni_Menu : MonoBehaviour
 {
     public void Avvia()
     {
-        SceneManager.LoadScene("Scena_Fiume");
+        SceneManager.LoadScene("Potenziamenti");
     }
 
     public void Esci()
