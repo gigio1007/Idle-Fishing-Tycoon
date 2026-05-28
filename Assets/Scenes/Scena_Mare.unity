@@ -232,7 +232,7 @@ MonoBehaviour:
   maxX: -3.5
   minY: 32
   maxY: 75
-  fishCount: 15
+  fishCount: 20
 --- !u!114 &5287840
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250,7 +250,7 @@ MonoBehaviour:
   maxX: -3.5
   minY: -11
   maxY: 32
-  fishCount: 15
+  fishCount: 20
 --- !u!114 &5287841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -268,7 +268,7 @@ MonoBehaviour:
   maxX: -3.5
   minY: -97
   maxY: -54
-  fishCount: 15
+  fishCount: 20
 --- !u!114 &5287842
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286,7 +286,7 @@ MonoBehaviour:
   maxX: -3.5
   minY: -54
   maxY: -11
-  fishCount: 15
+  fishCount: 20
 --- !u!114 &5287843
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2332,7 +2332,7 @@ MonoBehaviour:
   followHook: 0
   caughtOffset: {x: 0.12, y: 0.5, z: 0}
   fishName: Pesce Pagliaccio
-  value: 100
+  value: 110
   fishType: 0
 --- !u!50 &1061556065
 Rigidbody2D:
@@ -2738,7 +2738,7 @@ MonoBehaviour:
   followHook: 0
   caughtOffset: {x: 0.12, y: 0.5, z: 0}
   fishName: Pesce Palla
-  value: 110
+  value: 120
   fishType: 0
 --- !u!50 &1220393230
 Rigidbody2D:
@@ -3484,7 +3484,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 135517150}
   m_HandleRect: {fileID: 135517149}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 1.0000001
   m_Size: 0
   m_NumberOfSteps: 0
   m_OnValueChanged:

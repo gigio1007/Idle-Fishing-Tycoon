@@ -31,7 +31,7 @@ public class TooltipUI : MonoBehaviour
         titleText.text = title;
         descText.text = desc;
 
-        costText.text = cost + " 💰";
+        costText.text = cost + " $";
         levelText.text = "Lv " + level + "/" + maxLevel;
     }
 

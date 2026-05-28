@@ -149,6 +149,9 @@ public class UpgradeButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     public int currentLevel = 0;
     public int maxLevel = 3;
 
+    [Header("CostoCrescente")]
+    public float costMultiplierPerLevel = 0.5f; // Aumenta il costo del 50% ad ogni livello
+
     [Header("UI")]
     public Button button;
     public Image upgradeImage;
@@ -247,12 +250,7 @@ public class UpgradeButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             Debug.LogError("MoneyManager non trovato");
             return;
         }
-
-        if (MoneyManager.instance.money < cost)
-        {
-            Debug.LogWarning("Soldi insufficienti. Money: " + MoneyManager.instance.money + " / Costo: " + cost);
-            return;
-        }
+       
 
         if (currentLevel >= maxLevel)
         {
@@ -260,7 +258,15 @@ public class UpgradeButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             return;
         }
 
-        MoneyManager.instance.RemoveMoney(cost);
+        int currentCost = GetCurrentCost();
+
+        if (MoneyManager.instance.money < cost)
+        {
+            Debug.LogWarning("Soldi insufficienti. Money: " + MoneyManager.instance.money + " / Costo: " + cost);
+            return;
+        }
+
+        MoneyManager.instance.RemoveMoney(currentCost);
 
         currentLevel++;
 
@@ -303,6 +309,20 @@ public class UpgradeButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             }
         }
     }
+
+    public int GetCurrentCost()
+    {
+        if(currentLevel >= maxLevel)
+        {
+            return 0;
+        }
+
+        float calculatedCost = cost * (1 + costMultiplierPerLevel * currentLevel);
+
+        return Mathf.RoundToInt(calculatedCost);
+    }
+
+
 
     private void UnlockZoneIfNeeded()
     {
@@ -370,7 +390,7 @@ public class UpgradeButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         TooltipUI.instance.Show(
             title,
             description,
-            cost,
+            GetCurrentCost(),
             currentLevel,
             maxLevel
         );
