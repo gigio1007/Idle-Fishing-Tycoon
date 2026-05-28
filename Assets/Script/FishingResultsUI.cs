@@ -423,17 +423,13 @@ public class FishingResultsUI : MonoBehaviour
         panelFine.SetActive(true);
         panelFine.transform.SetAsLastSibling();
 
-        fishItemPrefab1.SetActive(true);
-        fishItemPrefab2.SetActive(true);
-        fishItemPrefab3.SetActive(true);
-        fishItemPrefab4.SetActive(true);
-
         if (content == null)
         {
             Debug.LogError("Content non assegnato! Devi assegnare Scroll View / Viewport / Content");
             return;
         }
 
+        Debug.Log("content assegnato: " + GetPath(content));
         ClearFishItems();
 
         if (FishingSession.instance == null)
@@ -454,14 +450,16 @@ public class FishingResultsUI : MonoBehaviour
                 continue;
             }
 
-            GameObject item = Instantiate(prefab, content);
+            GameObject item = Instantiate(prefab, content, false);
             item.SetActive(true);
-
             RectTransform itemRect = item.GetComponent<RectTransform>();
+
             if (itemRect != null)
             {
                 itemRect.localScale = Vector3.one;
+                itemRect.localRotation = Quaternion.identity;
                 itemRect.anchoredPosition = Vector2.zero;
+                itemRect.sizeDelta = new Vector2(500f, 90f);
             }
 
             FishItemUI ui = item.GetComponent<FishItemUI>();
@@ -489,6 +487,9 @@ public class FishingResultsUI : MonoBehaviour
             MoneyManager.instance.AddMoney(total);
 
         Canvas.ForceUpdateCanvases();
+        
+        //
+        UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(content as RectTransform);
 
         Debug.Log("Riepilogo mostrato. Pesci: " + FishingSession.instance.caughtFish.Count + " Totale: " + total);
     }
@@ -502,6 +503,22 @@ public class FishingResultsUI : MonoBehaviour
         {
             Destroy(content.GetChild(i).gameObject);
         }
+    }
+
+    private string GetPath(Transform current)
+    {
+        if (current == null)
+        {
+            return "NULL";
+        }
+
+        string path = current.name;
+        while(current.parent != null)
+        {
+            current = current.parent;
+            path = current.name + "/" + path;
+        }
+        return path;
     }
 
 
@@ -593,55 +610,55 @@ public class FishingResultsUI : MonoBehaviour
     //    }
     //}
 
-    private void ForceShowPanel(GameObject panel)
-    {
-        Transform t = panel.transform;
+    //private void ForceShowPanel(GameObject panel)
+    //{
+    //    Transform t = panel.transform;
 
-        while (t != null)
-        {
-            t.gameObject.SetActive(true);
-            t = t.parent;
-        }
+    //    while (t != null)
+    //    {
+    //        t.gameObject.SetActive(true);
+    //        t = t.parent;
+    //    }
 
-        panel.SetActive(true);
-        panel.transform.SetAsLastSibling();
+    //    panel.SetActive(true);
+    //    panel.transform.SetAsLastSibling();
 
-        RectTransform rect = panel.GetComponent<RectTransform>();
+    //    RectTransform rect = panel.GetComponent<RectTransform>();
 
-        if (rect != null)
-        {
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = Vector2.zero;
-            rect.sizeDelta = Vector2.zero;
-            rect.offsetMin = Vector2.zero;
-            rect.offsetMax = Vector2.zero;
-            rect.localScale = Vector3.one;
-            rect.localRotation = Quaternion.identity;
-        }
+    //    if (rect != null)
+    //    {
+    //        rect.anchorMin = Vector2.zero;
+    //        rect.anchorMax = Vector2.one;
+    //        rect.pivot = new Vector2(0.5f, 0.5f);
+    //        rect.anchoredPosition = Vector2.zero;
+    //        rect.sizeDelta = Vector2.zero;
+    //        rect.offsetMin = Vector2.zero;
+    //        rect.offsetMax = Vector2.zero;
+    //        rect.localScale = Vector3.one;
+    //        rect.localRotation = Quaternion.identity;
+    //    }
 
-        CanvasGroup canvasGroup = panel.GetComponent<CanvasGroup>();
+    //    CanvasGroup canvasGroup = panel.GetComponent<CanvasGroup>();
 
-        if (canvasGroup == null)
-            canvasGroup = panel.AddComponent<CanvasGroup>();
+    //    if (canvasGroup == null)
+    //        canvasGroup = panel.AddComponent<CanvasGroup>();
 
-        canvasGroup.alpha = 1f;
-        canvasGroup.interactable = true;
-        canvasGroup.blocksRaycasts = true;
+    //    canvasGroup.alpha = 1f;
+    //    canvasGroup.interactable = true;
+    //    canvasGroup.blocksRaycasts = true;
 
-        Canvas canvas = panel.GetComponentInParent<Canvas>();
+    //    Canvas canvas = panel.GetComponentInParent<Canvas>();
 
-        if (canvas != null)
-        {
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.overrideSorting = true;
-            canvas.sortingOrder = 9999;
-            canvas.enabled = true;
-        }
+    //    if (canvas != null)
+    //    {
+    //        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+    //        canvas.overrideSorting = true;
+    //        canvas.sortingOrder = 9999;
+    //        canvas.enabled = true;
+    //    }
 
-        Canvas.ForceUpdateCanvases();
-    }
+    //    Canvas.ForceUpdateCanvases();
+    //}
 
     public void NewFishing()
     {
