@@ -143,6 +143,9 @@ public class MovimentoPesciMare : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (!FishingGameState.isFishingGameActive)
+            return;
+
         if (Catturato)
             return;
 
@@ -177,12 +180,31 @@ public class MovimentoPesciMare : MonoBehaviour
 
         SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
 
+        int finalBaseValue = GetValueByFishType();
+
         FishingSession.instance.AddFish(
             fishName,
-            value,
+            finalBaseValue,
             spriteRenderer != null ? spriteRenderer.sprite : null,
             fishType
         );
+    }
+
+    private int GetValueByFishType()
+    {
+        switch (fishType)
+        {
+            case FishType.Pesce1:
+                return 110;
+            case FishType.Pesce2:
+                return 120;
+            case FishType.Pesce3:
+                return 130;
+            case FishType.Pesce4:
+                return 150;
+            default:
+                return value;
+        }
     }
 
     private void OnDisable()

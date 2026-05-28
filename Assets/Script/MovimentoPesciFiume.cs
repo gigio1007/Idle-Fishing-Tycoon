@@ -202,6 +202,9 @@ public class MovimentoPesciFiume : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (!FishingGameState.isFishingGameActive)
+            return;
+
         if (Catturato)
             return;
 

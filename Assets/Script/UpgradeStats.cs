@@ -18,6 +18,21 @@ public static class UpgradeStats
         return fiumeLevel + lagoLevel + mareLevel;
     }
 
+    private static string GetZonePrefix(FishingZone zone)
+    {
+        switch (zone)
+        {
+            case FishingZone.Fiume:
+                return "fiume_";
+                case FishingZone.Lago:
+                return "lago_";
+            case FishingZone.Mare:
+                return "mare_";
+            default:
+                return "fiume_";
+        }
+    }
+
     public static int EnergiaLevel
     {
         get { return GetUpgradeLevel("energia"); }
@@ -33,14 +48,15 @@ public static class UpgradeStats
         get { return GetUpgradeLevel("velocita_amo"); }
     }
 
-    public static int LunghezzaLenzaLevel
-    {
-        get { return GetUpgradeLevel("lunghezza_lenza"); }
-    }
-
     public static int ValorePesciLevel
     {
         get { return GetUpgradeLevel("valore_pesci"); }
+    }
+
+    public static int GetLunghezzaLenzaLevel(FishingZone zone)
+    {
+        string key = GetZonePrefix(zone) + "lunghezza_lenza";
+        return PlayerPrefs.GetInt(key,0);
     }
 
     public static float SessionTime
@@ -70,23 +86,23 @@ public static class UpgradeStats
         }
     }
 
-    public static float RopeLengthBonus
-    {
-        get
-        {
-            // base 0, +0.25 per ogni livello comprato in qualunque zona
-            return LunghezzaLenzaLevel * 0.25f;
-        }
-    }
+    //public static float RopeLengthBonus
+    //{
+    //    get
+    //    {
+    //        // base 0, +0.25 per ogni livello comprato in qualunque zona
+    //        return LunghezzaLenzaLevel * 0.25f;
+    //    }
+    //}
 
-    public static float ClampedRopeLengthBonus
-    {
-        get
-        {
-            // limite massimo di profondità extra
-            return Mathf.Min(RopeLengthBonus, 3f);
-        }
-    }
+    //public static float ClampedRopeLengthBonus
+    //{
+    //    get
+    //    {
+    //        // limite massimo di profondità extra
+    //        return Mathf.Min(RopeLengthBonus, 3f);
+    //    }
+    //}
 
     public static float FishValueBonusPercent
     {

@@ -53,6 +53,7 @@ public class AmoCatchLago : MonoBehaviour
     {
         Debug.Log("StartSession Lago chiamato");
 
+        FishingGameState.isFishingGameActive = true;
         sessionEnded = false;
         currentSessionTime = UpgradeStats.SessionTime;
 
@@ -98,6 +99,7 @@ public class AmoCatchLago : MonoBehaviour
         if (sessionEnded)
             return;
 
+        FishingGameState.isFishingGameActive = false;
         sessionEnded = true;
         Cursor.visible = true;
 

@@ -2821,10 +2821,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 634a9d06894d5c4439888be48511bb0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovimentoAmo
+  fishingZone: 1
   baseSpeed: 5
   minX: -187
   maxX: -3.5
-  baseMinY: -5
   maxY: 75
 --- !u!50 &1262982620
 Rigidbody2D:

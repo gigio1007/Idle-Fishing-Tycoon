@@ -410,10 +410,9 @@ public class FishingResultsUI : MonoBehaviour
                 return fishItemPrefab1;
         }
     }
-
     public void ShowResults()
     {
-        Debug.Log("FishingResultsUI: ShowResults chiamato");
+        Debug.Log("ShowResults chiamato");
 
         if (panelFine == null)
         {
@@ -421,26 +420,25 @@ public class FishingResultsUI : MonoBehaviour
             return;
         }
 
-        ForceShowPanel(panelFine);
+        panelFine.SetActive(true);
+        panelFine.transform.SetAsLastSibling();
+
+        fishItemPrefab1.SetActive(true);
+        fishItemPrefab2.SetActive(true);
+        fishItemPrefab3.SetActive(true);
+        fishItemPrefab4.SetActive(true);
 
         if (content == null)
         {
-            Debug.LogError("content non assegnato!");
+            Debug.LogError("Content non assegnato! Devi assegnare Scroll View / Viewport / Content");
             return;
         }
 
-        if (totalText == null)
-        {
-            Debug.LogError("totalText non assegnato!");
-            return;
-        }
-
-        ClearFishItems();  
+        ClearFishItems();
 
         if (FishingSession.instance == null)
         {
             Debug.LogError("FishingSession.instance è null");
-            totalText.text = "Totale: 0 $";
             return;
         }
 
@@ -457,6 +455,14 @@ public class FishingResultsUI : MonoBehaviour
             }
 
             GameObject item = Instantiate(prefab, content);
+            item.SetActive(true);
+
+            RectTransform itemRect = item.GetComponent<RectTransform>();
+            if (itemRect != null)
+            {
+                itemRect.localScale = Vector3.one;
+                itemRect.anchoredPosition = Vector2.zero;
+            }
 
             FishItemUI ui = item.GetComponent<FishItemUI>();
 
@@ -476,28 +482,116 @@ public class FishingResultsUI : MonoBehaviour
             total += fish.finalValue;
         }
 
-        totalText.text = "Totale: " + total + " $";
+        if (totalText != null)
+            totalText.text = "Totale: " + total + " $";
 
         if (MoneyManager.instance != null)
             MoneyManager.instance.AddMoney(total);
-        else
-            Debug.LogWarning("MoneyManager.instance è null, soldi non aggiunti.");
 
-        Debug.Log("Riepilogo mostrato. Totale = " + total);
+        Canvas.ForceUpdateCanvases();
+
+        Debug.Log("Riepilogo mostrato. Pesci: " + FishingSession.instance.caughtFish.Count + " Totale: " + total);
     }
 
     private void ClearFishItems()
     {
-        if(content == null)
-        {
-            Debug.LogError("content non assegnato!");
+        if (content == null)
             return;
-        }
-        for(int i = content.childCount - 1; i >= 0; i--)
+
+        for (int i = content.childCount - 1; i >= 0; i--)
         {
             Destroy(content.GetChild(i).gameObject);
         }
     }
+
+
+    //public void ShowResults()
+    //{
+    //    Debug.Log("FishingResultsUI: ShowResults chiamato");
+
+    //    if (panelFine == null)
+    //    {
+    //        Debug.LogError("panelFine non assegnato!");
+    //        return;
+    //    }
+
+    //    ForceShowPanel(panelFine);
+
+    //    if (content == null)
+    //    {
+    //        Debug.LogError("content non assegnato!");
+    //        return;
+    //    }
+
+    //    if (totalText == null)
+    //    {
+    //        Debug.LogError("totalText non assegnato!");
+    //        return;
+    //    }
+
+    //    ClearFishItems();  
+
+    //    if (FishingSession.instance == null)
+    //    {
+    //        Debug.LogError("FishingSession.instance è null");
+    //        totalText.text = "Totale: 0 $";
+    //        return;
+    //    }
+
+    //    int total = 0;
+
+    //    foreach (var fish in FishingSession.instance.caughtFish)
+    //    {
+    //        GameObject prefab = GetPrefab(fish.type);
+
+    //        if (prefab == null)
+    //        {
+    //            Debug.LogError("Prefab mancante per " + fish.type);
+    //            continue;
+    //        }
+
+    //        GameObject item = Instantiate(prefab, content);
+
+    //        FishItemUI ui = item.GetComponent<FishItemUI>();
+
+    //        if (ui == null)
+    //        {
+    //            Debug.LogError("FishItemUI mancante sul prefab " + prefab.name);
+    //            continue;
+    //        }
+
+    //        ui.Setup(
+    //            fish.icon,
+    //            fish.fishName,
+    //            fish.finalValue,
+    //            fish.bonusPercent
+    //        );
+
+    //        total += fish.finalValue;
+    //    }
+
+    //    totalText.text = "Totale: " + total + " $";
+
+    //    if (MoneyManager.instance != null)
+    //        MoneyManager.instance.AddMoney(total);
+    //    else
+    //        Debug.LogWarning("MoneyManager.instance è null, soldi non aggiunti.");
+
+    //    Debug.Log("Riepilogo mostrato. Totale = " + total);
+    //}
+
+    //private void ClearFishItems()
+    //{
+    //    if(content == null)
+    //    {
+    //        Debug.LogError("content non assegnato!");
+    //        return;
+    //    }
+    //    for(int i = content.childCount - 1; i >= 0; i--)
+    //    {
+    //        Destroy(content.GetChild(i).gameObject);
+    //    }
+    //}
 
     private void ForceShowPanel(GameObject panel)
     {

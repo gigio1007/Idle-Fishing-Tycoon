@@ -36,6 +36,7 @@ public class AmoCatchFiume : MonoBehaviour
     {
         Debug.Log("StartSession chiamato");
 
+        FishingGameState.isFishingGameActive = true;
         sessionEnded = false;
         currentSessionTime = UpgradeStats.SessionTime;
 
@@ -98,6 +99,7 @@ public class AmoCatchFiume : MonoBehaviour
         if (sessionEnded)
             return;
 
+        FishingGameState.isFishingGameActive = false;
         //panelFine.SetActive(true);
         sessionEnded = true;
 
