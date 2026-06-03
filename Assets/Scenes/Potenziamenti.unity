@@ -697,10 +697,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeButton
   saveID: fiume_lunghezza_lenza
-  cost: 120
+  cost: 60
   currentLevel: 0
   maxLevel: 3
-  costMultiplierPerLevel: 0.65
+  costMultiplierPerLevel: 1.5
   button: {fileID: 172657457}
   upgradeImage: {fileID: 0}
   lockedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
@@ -709,7 +709,7 @@ MonoBehaviour:
   nextUpgrades: []
   zoneToUnlock: 0
   title: Lunghezza lenza
-  description: 'Aumenta la lunghezza della lenza
+  description: 'Aumenta lunghezza lenza
 
     +qualcosa'
   unlocked: 0
@@ -1046,7 +1046,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.0000047684, y: 69.8}
+  m_AnchoredPosition: {x: -0.14892, y: 58.3}
   m_SizeDelta: {x: 343.981, y: 15.286}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &218969751
@@ -2966,8 +2966,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1551, y: -0.0000038147}
-  m_SizeDelta: {x: 360, y: 180}
+  m_AnchoredPosition: {x: -1559.1584, y: 15.356991}
+  m_SizeDelta: {x: 343.6832, y: 149.286}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &843445054
 MonoBehaviour:
@@ -3130,7 +3130,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.000013351, y: -68.145}
+  m_AnchoredPosition: {x: -0.000013351, y: -57.7}
   m_SizeDelta: {x: 107.003, y: 21.084}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &880294849
@@ -3495,7 +3495,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.000013828, y: -48.155}
+  m_AnchoredPosition: {x: -0.000013828, y: -32.2}
   m_SizeDelta: {x: 84.905, y: 18.895}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &967737234
@@ -4305,7 +4305,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.0000027418, y: 0.0000019073}
+  m_AnchoredPosition: {x: -0.0000027418, y: 11}
   m_SizeDelta: {x: 341.66, y: 48.761}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1338878943
@@ -4355,8 +4355,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 22
-  m_fontSizeBase: 22
+  m_fontSize: 20
+  m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -6133,7 +6133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.48235294}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

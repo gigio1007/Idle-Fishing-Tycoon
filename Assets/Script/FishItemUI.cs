@@ -23,7 +23,7 @@ public class FishItemUI : MonoBehaviour
         if (valueText != null)
         {
             float percent = bonus * 100f;
-            valueText.text = value + " $ (+" + percent + "%)";
+            valueText.text = value + " $\n+" + percent + "%";
         }
     }
 }

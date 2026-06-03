@@ -385,7 +385,7 @@ public class UpgradeButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         if (TooltipUI.instance == null)
             return;
 
-        TooltipUI.instance.panel.transform.position = transform.position + new Vector3(0, 75f, 0);
+        TooltipUI.instance.panel.transform.position = transform.position + new Vector3(0, 145f, 0);
 
         TooltipUI.instance.Show(
             title,
